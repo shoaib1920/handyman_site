@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# "Alive" handyman site (outreach template)
 
-## Getting Started
-
-First, run the development server:
+Next.js (App Router) + TypeScript + Tailwind v4 + GSAP/ScrollTrigger. No 3D libraries: CSS transforms and inline SVG only.
+Default placeholder business: **Northside Handyman Co.** in the fictional city of Brackenford.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How to rebrand for a new prospect in 10 minutes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Everything business-specific lives in **`config/business.ts`**. Colours flow into CSS variables
+(`--c-primary / --c-accent / --c-ink / --c-paper`), so the whole site re-themes from that one file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Identity (2 min):** `name`, `logoText`, `logoSub`, `tagline`, `heroLines` (the middle line is highlighted), `description`, `city`, `region`, `currency`, `siteUrl`.
+2. **Contact (1 min):** `phone` (display), `phoneHref` (`+44…`), `whatsapp` (digits, no `+`), `email`.
+3. **Colours (1 min):** `colors.primary / accent / ink / paper`. Keep `accent` bright and `ink` dark so button text stays readable (the site uses ink-on-accent).
+4. **Services & prices (2 min):** `services` (title, description, `from` price, `tool`: hammer / brush / drill / wrench / bulb / saw) and `estimator` ranges (job base low/high × size × urgency).
+5. **Area (1 min):** `areas` (name, postcode `prefixes`, minutes away, map `x`/`y` 0–100) and `areaHomeBase`.
+6. **Hours, FAQs (1 min):** `hours`, `openingHoursSpec`, `faqs`.
+7. **Social proof (1 min):** replace `stats`, `reviews`, `recentJobs`, `beforeAfter` with real, permissioned content when you have it. Until then leave **`DEMO_MODE = true`**: all sample reviews, stats, jobs and photos are visibly labelled "Sample".
+8. **Deploy:** push to Vercel. Set `siteUrl` to the real domain first (sitemap, OG image and JSON-LD use it).
 
-## Learn More
+### Before you flip `DEMO_MODE` to `false`
+- Replace every sample review, figure, job and photo. Never present fake activity as real.
+- Do not add awards, licences or insurance claims unless they are true and evidenced.
+- Replace the `[Replace with…]` placeholder FAQ answer.
 
-To learn more about Next.js, take a look at the following resources:
+## Quote delivery (TODO)
+`app/api/quote/route.ts` validates and **logs** requests only. Wire up email (Resend/Postmark) or WhatsApp Business API where the `TODO` comment is. Photo uploads currently send filenames only.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What's in the box
+| Moment | File |
+|---|---|
+| House that gets fixed (hero) | `components/Hero.tsx`, `hero.css` |
+| Cursor toolbox / touch ripples | `components/CursorToolbox.tsx` |
+| Pegboard services (pinned) | `components/Pegboard.tsx` |
+| A job in layers (scroll-scrubbed blueprint) | `components/JobLayers.tsx` |
+| Before / after slider | `components/BeforeAfter.tsx` |
+| Sample activity ticker | `components/JobTicker.tsx` |
+| Estimate builder | `components/Estimator.tsx` |
+| Service area map | `components/ServiceArea.tsx` |
+| Quote form (screw progress, toolbox success) | `components/QuoteForm.tsx` |
+| Mobile action bar, loader, wipes | `MobileBar.tsx`, `Loader.tsx`, `Wipe.tsx` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Motion & accessibility notes
+- Pinned sections use CSS `position: sticky` with ScrollTrigger progress, and fit 375×667 and 1024×768.
+- `prefers-reduced-motion`: pins become static layouts, drawings render complete, content is never hidden behind an animation.
+- The native cursor is hidden only while a tool cursor is showing, never over links, buttons or form fields. Touch devices get tap ripples.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Per-prospect checklist
+- [ ] Name, logo text, tagline, hero lines
+- [ ] Phone, WhatsApp, email
+- [ ] Colours checked on the hero (contrast of ink on accent)
+- [ ] Services, prices, estimator ranges
+- [ ] Areas, postcode prefixes, map positions
+- [ ] Hours and FAQs (no unverified licence/insurance claims)
+- [ ] Real reviews/stats/photos, or keep `DEMO_MODE = true`
+- [ ] `siteUrl` set to the real domain
+- [ ] Quote API wired to email/WhatsApp
