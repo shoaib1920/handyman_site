@@ -64,12 +64,3 @@
 @keyframes smoke { 0% { opacity: .75; transform: translate(0, 0) scale(.5); } 100% { opacity: 0; transform: translate(14px, -46px) scale(1.6); } }
 
 .fix-chip { transition: background-color .3s, color .3s, transform .2s; }
-
-/* Cinematic blueprint hero */
-.hero-dark { background: radial-gradient(90% 70% at 70% 45%, #1d3347 0%, #0f1a24 55%, #090d12 100%); }
-.blueprint-lines {
-  background-image: linear-gradient(rgba(150,200,230,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(150,200,230,.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(80% 70% at 65% 50%, #000 30%, transparent 85%);
-}
-.house { --ln: #f2e9d8; --wall: rgba(242, 233, 216, .06); --roof: rgba(58, 96, 128, .55); }

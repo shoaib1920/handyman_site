@@ -1,6 +1,5 @@
 "use client";
 import { useRef, useState, useCallback } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { business as b } from "@/config/business";
 import { gsap, useGSAP, usePinProgress, prefersReduced, hasSeenLoader } from "@/lib/gsap";
@@ -69,9 +68,7 @@ export function Hero() {
 
   return (
     <section id="top" ref={wrap} className="pin-wrap relative h-[250svh]" aria-labelledby="hero-title">
-      <div className="pin-stick hero-dark on-dark grain text-paper">
-        <Image src="/photos/tools-table.jpg" alt="" fill priority sizes="100vw" className="pointer-events-none object-cover opacity-30 grayscale" />
-        <div aria-hidden="true" className="blueprint-lines pointer-events-none absolute inset-0" />
+      <div className="pin-stick pegboard-bg grain">
         <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col gap-2 px-4 pb-[4.25rem] pt-[3.9rem] md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-center md:gap-6 md:px-8 md:pb-8 md:pt-16">
           {/* section */}
           <div className="shrink-0">
@@ -83,7 +80,7 @@ export function Hero() {
               {b.heroLines.map((line, li) => (
                 <span key={li} className="block">
                   {li === b.heroHighlightLine ? (
-                    <span className="-ml-1 inline-block -rotate-1 bg-accent px-2 text-ink md:px-3">
+                    <span className="-ml-1 inline-block -rotate-1 bg-ink px-2 text-accent md:px-3">
                       {line.split(" ").map((w, wi) => (
                         <span key={wi} className="rw"><span style={{ "--i": li * 2 + wi } as React.CSSProperties}>{w}</span></span>
                       ))}
@@ -100,10 +97,10 @@ export function Hero() {
               {b.tagline} Honest quotes, tidy work, and a straight answer fast.
             </p>
             <div style={{ "--i": 3 } as React.CSSProperties} className="hero-rise mt-3 flex flex-wrap items-center gap-2.5 md:mt-7 md:gap-3">
-              <Link href="/contact#quote" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[0_4px_0_rgba(0,0,0,.5)] transition active:translate-y-[3px] active:shadow-none md:px-7 md:py-4">
+              <Link href="/contact#quote" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[0_4px_0_var(--c-ink)] outline-2 outline-ink transition active:translate-y-[3px] active:shadow-[0_1px_0_var(--c-ink)] md:px-7 md:py-4">
                 Get a free quote
               </Link>
-              <a href={`tel:${b.phoneHref}`} className="inline-flex items-center gap-2 rounded-full border-2 border-paper/70 bg-ink/40 px-4 py-2.5 font-mono text-sm font-bold backdrop-blur md:px-6 md:py-3.5">
+              <a href={`tel:${b.phoneHref}`} className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper px-4 py-2.5 font-mono text-sm font-bold md:px-6 md:py-3.5">
                 <PhoneIcon className="h-4 w-4" /> <span className="max-[380px]:sr-only">Call</span> {b.phone}
               </a>
             </div>
@@ -119,36 +116,36 @@ export function Hero() {
                 focusable="false"
                 preserveAspectRatio="xMidYMid meet"
               >
-                <g fill="none" stroke="var(--ln)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <g fill="none" stroke="var(--c-ink)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                   {/* sun */}
                   <circle className="pre" cx="92" cy="92" r="24" fill="var(--c-accent)" />
                   <path className="draw" pathLength={1} d="M92 52 V44 M92 132 V140 M52 92 H44 M132 92 H140 M63 63 l-6 -6 M121 121 l6 6 M121 63 l6 -6 M63 121 l-6 6" />
                   {/* chimney + smoke */}
-                  <rect className="pre" x="440" y="84" width="46" height="80" fill="var(--roof)" stroke="none" />
+                  <rect className="pre" x="440" y="84" width="46" height="80" fill="var(--c-primary)" stroke="none" />
                   <path className="draw" pathLength={1} d="M440 140 V84 H486 V152" />
-                  <g fill="var(--c-paper)" stroke="var(--ln)" strokeWidth="1.6">
+                  <g fill="var(--c-paper)" stroke="var(--c-ink)" strokeWidth="2">
                     <circle className="smoke" cx="463" cy="72" r="9" />
                     <circle className="smoke" cx="463" cy="72" r="9" />
                     <circle className="smoke" cx="463" cy="72" r="9" />
                   </g>
                   {/* roof */}
-                  <path className="pre" d="M44 196 L300 62 L556 196 Z" fill="var(--roof)" stroke="none" />
+                  <path className="pre" d="M44 196 L300 62 L556 196 Z" fill="var(--c-primary)" stroke="none" />
                   <path className="draw" pathLength={1} d="M44 196 L300 62 L556 196 Z" />
                   <path className="draw" pathLength={1} d="M100 168 L300 88 M500 168 L300 88" strokeWidth="2" opacity=".35" />
                   {/* walls */}
-                  <rect className="pre" x="80" y="196" width="440" height="204" fill="var(--wall)" stroke="none" />
+                  <rect className="pre" x="80" y="196" width="440" height="204" fill="var(--paper-hi)" stroke="none" />
                   <path className="draw" pathLength={1} d="M80 196 V400 M520 196 V400" />
                   <path className="draw" pathLength={1} d="M20 400 H580" />
                   {/* window */}
-                  <rect className="pre" x="105" y="208" width="70" height="44" fill="rgba(140,190,220,.14)" stroke="none" />
+                  <rect className="pre" x="105" y="208" width="70" height="44" fill="color-mix(in srgb, var(--c-primary) 20%, var(--paper-hi))" stroke="none" />
                   <rect className="win-glow" x="105" y="208" width="70" height="44" fill="var(--c-accent)" stroke="none" />
                   <path className="draw" pathLength={1} d="M105 208 h70 v44 h-70 Z M140 208 v44 M105 230 h70" />
 
                   <g className={`fx-door ${fx[4] ? "is-fixed" : ""}`}>
-                      <rect className="pre" x="242" y="304" width="56" height="96" fill="#05070a" stroke="none" />
+                      <rect className="pre" x="242" y="304" width="56" height="96" fill="var(--c-ink)" stroke="none" />
                       <path className="draw" pathLength={1} d="M236 400 V298 H304 V400" />
                       <g className="door-leaf">
-                        <rect className="pre" x="242" y="304" width="56" height="96" fill="rgba(210,150,90,.5)" stroke="none" />
+                        <rect className="pre" x="242" y="304" width="56" height="96" fill="var(--kraft-dark)" stroke="none" />
                         <path className="draw" pathLength={1} d="M242 400 V304 H298 V400 Z M252 316 H288 V350 H252 Z" strokeWidth="2.5" />
                         <circle className="pre" cx="289" cy="356" r="3.5" fill="var(--c-accent)" strokeWidth="2" />
                       </g>
@@ -165,12 +162,12 @@ export function Hero() {
                   <g className={`fx-shelf ${fx[2] ? "is-fixed" : ""}`}>
                     <path className="draw" pathLength={1} d="M112 300 V338 M112 326 L142 300 M188 300 V338 M188 326 L158 300" strokeWidth="2.5" />
                     <g className="shelf">
-                      <rect className="pre" x="100" y="300" width="130" height="9" fill="rgba(210,150,90,.5)" />
+                      <rect className="pre" x="100" y="300" width="130" height="9" fill="var(--kraft-dark)" />
                       <g className="books">
                         <rect className="pre" x="112" y="268" width="14" height="32" fill="var(--c-accent)" strokeWidth="2.5" />
                         <rect className="pre" x="128" y="276" width="12" height="24" fill="var(--c-primary)" strokeWidth="2.5" />
-                        <rect className="pre" x="142" y="272" width="16" height="28" fill="rgba(242,233,216,.8)" strokeWidth="2" />
-                        <path className="pre" d="M180 300 V286 Q180 276 190 276 Q200 276 200 286 V300 Z" fill="rgba(210,170,120,.5)" strokeWidth="2.5" />
+                        <rect className="pre" x="142" y="272" width="16" height="28" fill="var(--paper-hi)" strokeWidth="2.5" />
+                        <path className="pre" d="M180 300 V286 Q180 276 190 276 Q200 276 200 286 V300 Z" fill="var(--kraft)" strokeWidth="2.5" />
                       </g>
                       <g className="level">
                         <rect x="150" y="288" width="52" height="12" rx="2" fill="var(--paper-hi)" strokeWidth="2" transform="translate(0 0)" opacity="0" />
@@ -200,7 +197,7 @@ export function Hero() {
 
                   {/* section */}
                   <g className={`fx-crack ${fx[1] ? "is-fixed" : ""}`}>
-                    <rect className="pre" x="370" y="206" width="142" height="120" fill="rgba(255,255,255,.05)" stroke="none" />
+                    <rect className="pre" x="370" y="206" width="142" height="120" fill="color-mix(in srgb, var(--c-primary) 14%, var(--paper-hi))" stroke="none" />
                     <path className="draw" pathLength={1} d="M370 206 H512 M405 206 V326 M440 206 V326 M475 206 V326 M370 246 H512 M370 286 H512" strokeWidth="1.8" opacity=".55" />
                     <path className="crack draw" pathLength={1} d="M498 208 L486 236 L500 258 L482 288 L492 324" strokeWidth="3" />
                     <path className="seal" pathLength={1} d="M498 208 L486 236 L500 258 L482 288 L492 324" stroke="var(--c-accent)" strokeWidth="5" />
@@ -210,14 +207,14 @@ export function Hero() {
                     <Badge i={1} onToggle={toggle} fixed={fx[1]} />
                   </g>
 
-                  <rect className="pre" x="366" y="326" width="150" height="74" fill="rgba(70,100,125,.55)" />
+                  <rect className="pre" x="366" y="326" width="150" height="74" fill="var(--c-primary)" />
                   <path className="draw" pathLength={1} d="M366 334 H516 M441 334 V400" strokeWidth="2.5" />
-                  <rect className="pre" x="366" y="318" width="150" height="9" fill="rgba(210,150,90,.5)" />
+                  <rect className="pre" x="366" y="318" width="150" height="9" fill="var(--kraft-dark)" />
 
                   <g className={`fx-drip ${fx[0] ? "is-fixed" : ""}`}>
                     <path className="draw" pathLength={1} d="M450 318 V280 Q450 264 430 264 V282" strokeWidth="4" />
                     <g className="pre"><circle className="drop" cx="430" cy="292" r="4" fill="var(--c-primary)" strokeWidth="2" />
-                    <ellipse className="puddle" cx="430" cy="316" rx="13" ry="3" fill="var(--roof)" stroke="none" opacity=".6" /></g>
+                    <ellipse className="puddle" cx="430" cy="316" rx="13" ry="3" fill="var(--c-primary)" stroke="none" opacity=".6" /></g>
                     <g className="spark" transform="translate(430 290)" stroke="var(--c-accent)" strokeWidth="2.5">
                       <path d="M0 -44 V-34 M-44 0 H-34 M44 0 H34 M-32 -32 l7 7 M32 -32 l-7 7" />
                     </g>
@@ -231,7 +228,7 @@ export function Hero() {
             <div className="mt-1 shrink-0 md:mt-3">
               <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-wider md:text-xs" aria-live="polite">
                 <span>{all ? "All fixed. Now imagine your list." : "Tap the dots, or just scroll"}</span>
-                <span className="rounded-full bg-accent px-2.5 py-0.5 text-ink">{fixedCount}/5 fixed</span>
+                <span className="rounded-full bg-ink px-2.5 py-0.5 text-paper">{fixedCount}/5 fixed</span>
               </div>
               <div className="-mx-4 flex flex-nowrap gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
                 {PROBLEMS.map((p, i) => (
@@ -240,7 +237,7 @@ export function Hero() {
                     type="button"
                     aria-pressed={fx[i]}
                     onClick={() => toggle(i)}
-                    className={`fix-chip shrink-0 rounded-full border-2 px-2.5 py-1 font-mono text-[11px] font-bold ${fx[i] ? "✓ " : "● "}`}
+                    className={`fix-chip shrink-0 rounded-full border-2 border-ink px-2.5 py-1 font-mono text-[11px] font-bold ${fx[i] ? "✓ " : "● "}`}
                   >
                     {fx[i] ? "✓ " : "● "}
                     {p.label}

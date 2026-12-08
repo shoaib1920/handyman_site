@@ -35,8 +35,10 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`on-dark fixed inset-x-0 top-0 z-[60] text-paper transition-colors duration-300 ${solid || open ? "bg-ink/95 shadow-[0_1px_0_rgba(255,255,255,.08)] backdrop-blur-md" : "bg-gradient-to-b from-ink/70 to-transparent"}`}>
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 md:h-16 md:px-8">
+    <header className="on-dark fixed inset-x-0 top-0 z-[60] text-paper">
+      {/* blur lives on its own layer: backdrop-filter on the header would trap the fixed mobile menu inside it */}
+      <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-14 backdrop-blur-md transition-colors duration-300 md:h-16 ${solid || open ? "bg-ink/95 shadow-[0_1px_0_rgba(255,255,255,.08)]" : "bg-ink/80"}`} />
+      <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 md:h-16 md:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <Screw className="h-7 w-7" />
           <span className="font-display text-xl font-black leading-none tracking-wide">

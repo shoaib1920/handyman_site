@@ -35,7 +35,7 @@ Everything business-specific lives in **`config/business.ts`**. Colours flow int
 `/` (home), `/services`, `/work` (before/after + gallery), `/pricing` (estimator + FAQ), `/areas`, `/contact` (quote form). Shared layout, route wipe via `app/template.tsx`. The quote form can be prefilled from the pegboard / estimator via `lib/prefill.ts`.
 
 ## Photos
-`public/photos/` holds free-licence Unsplash photos (credit in `photoCredit` in `config/business.ts`, shown in the footer). The four `*-before.jpg` files are **simulated** (darkened/stained versions of the "after" photos) and labelled as samples. Replace them with the prospect's real job photos and update `beforeAfter` / `services[].photo` in the config.
+`public/photos/` holds free-licence Unsplash photos (credit in `photoCredit` in `config/business.ts`, shown in the footer). The `*-before.jpg` / `*-after.jpg` pairs are different stock photos of similar jobs (not the same site) and are labelled as samples. Replace them with the prospect's real job photos and update `beforeAfter` / `services[].photo` in the config.
 
 ## What's in the box
 | Moment | File |

@@ -68,7 +68,7 @@ export function BeforeAfter({ compact = false }: { compact?: boolean }) {
 
         <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink/85 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-paper backdrop-blur">Before</span>
         <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-accent px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink">After</span>
-        {DEMO_MODE && <span className="pointer-events-none absolute bottom-3 left-3 max-w-[80%] rounded bg-ink/80 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-paper backdrop-blur">Sample photo. Before state simulated.</span>}
+        {DEMO_MODE && <span className="pointer-events-none absolute bottom-3 left-3 max-w-[80%] rounded bg-ink/80 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-paper backdrop-blur">Sample stock photos, not our own jobs.</span>}
 
         <div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_16px_rgba(0,0,0,.6)]" style={{ left: "var(--pos)" }} />
         <div

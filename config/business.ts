@@ -151,12 +151,12 @@ export const business = {
 
   // ── Before / after (stylised SAMPLE art; swap for real photos) ─────────────
   beforeAfter: [
-    { id: "shelf", title: "Tired wall → painted & shelved", caption: "Patched, repainted, shelf hung level.", before: "/photos/shelf-before.jpg", after: "/photos/shelf.jpg", alt: "A living room wall with a shelf unit and framed picture" },
-    { id: "living", title: "Dingy lounge → bright & fresh", caption: "Walls prepped and painted, woodwork refreshed.", before: "/photos/living-before.jpg", after: "/photos/living.jpg", alt: "An open-plan living room with a leather sofa" },
-    { id: "kitchen", title: "Site mess → finished kitchen", caption: "Protective sheeting off, fittings reset and sealed.", before: "/photos/kitchen-before.jpg", after: "/photos/kitchen.jpg", alt: "A kitchen with white cabinets and a window" },
+    { id: "wall", title: "Peeling wall → smooth & painted", caption: "Loose paint scraped back, skimmed, primed and repainted.", before: "/photos/wall-before.jpg", after: "/photos/wall-after.jpg", alt: "A flaking, damp-stained wall compared with a smooth finished wall" },
+    { id: "tap", title: "Rusty tap → new brass tap", caption: "Old corroded fitting removed, new tap fitted and tested.", before: "/photos/tap-before.jpg", after: "/photos/tap-after-2.jpg", alt: "A corroded outdoor tap compared with a new brass tap" },
+    { id: "deck", title: "Tired decking → restored boards", caption: "Rotten boards replaced, surface cleaned and refinished.", before: "/photos/deck-before.jpg", after: "/photos/deck-after-2.jpg", alt: "Weathered dark decking compared with clean restored decking" },
   ],
-  /** Real-look sample photos (Unsplash, free licence). "Before" images are digitally aged for the demo. Replace with the client's own work. */
-  photoCredit: "Sample photos via Unsplash. Before states are simulated for this demo.",
+  /** Real-look sample photos (Unsplash, free licence). Before/after are stock stand-ins. Replace with the client's own work. */
+  photoCredit: "Sample photos via Unsplash. Before/after pairs are stock photos of similar jobs, shown as samples.",
   gallery: [
     { src: "/photos/toolbelt.jpg", alt: "Tool belt with hand tools" },
     { src: "/photos/pipe-cabinet.jpg", alt: "Plumber working under a sink" },
