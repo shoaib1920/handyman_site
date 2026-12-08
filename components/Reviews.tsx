@@ -10,7 +10,7 @@ export function Reviews() {
   return (
     <section id="reviews" ref={root} className="relative overflow-hidden bg-kraft px-4 py-16 md:px-8 md:py-24 pegboard-bg" aria-labelledby="rev-title">
       <div className="relative z-10 mx-auto max-w-6xl">
-        <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">06 / Work tickets</p>
+        <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">Work tickets</p>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="rev-title" className="rise text-[clamp(2.2rem,7vw,5rem)] font-black leading-[0.9]">What customers say</h2>
           {DEMO_MODE && <p className="rise rounded bg-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-paper">Sample reviews</p>}

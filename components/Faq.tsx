@@ -11,7 +11,7 @@ export function Faq() {
     <section id="faq" ref={root} className="relative bg-paper px-4 py-16 md:px-8 md:py-24" aria-labelledby="faq-title">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16">
         <div>
-          <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">07 / Straight answers</p>
+          <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">Straight answers</p>
           <h2 id="faq-title" className="rise text-[clamp(2.2rem,7vw,5rem)] font-black leading-[0.9]">Good questions</h2>
         </div>
         <div className="rise divide-y-2 divide-ink border-y-2 border-ink">

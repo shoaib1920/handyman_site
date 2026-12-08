@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { business as b, DEMO_MODE } from "@/config/business";
 import { useRise } from "@/lib/gsap";
+import { takePrefill } from "@/lib/prefill";
 
 type Data = { job: string; description: string; size: string; urgency: string; name: string; phone: string; postcode: string; email: string; estimate: string };
 const EMPTY: Data = { job: "", description: "", size: "", urgency: "", name: "", phone: "", postcode: "", email: "", estimate: "" };
@@ -71,6 +72,8 @@ export function QuoteForm() {
       setStatus("idle");
       setPrefilled(true);
     };
+    const stored = takePrefill();
+    if (stored) on(new CustomEvent("nh:prefill", { detail: stored }));
     window.addEventListener("nh:prefill", on);
     const u = urls.current;
     return () => { window.removeEventListener("nh:prefill", on); u.forEach(URL.revokeObjectURL); };
@@ -135,7 +138,7 @@ export function QuoteForm() {
     <section id="quote" ref={root} className="relative bg-paper px-4 py-16 md:px-8 md:py-24" aria-labelledby="quote-title">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-14">
         <div>
-          <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">08 / Free quote</p>
+          <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">Free quote</p>
           <h2 id="quote-title" className="rise text-[clamp(2.4rem,7vw,5rem)] font-black leading-[0.9]">Tell us what needs <span className="text-accent-deep">fixing.</span></h2>
           <p className="rise mt-4 max-w-sm text-lg">Three quick steps. Photos help. We reply with a fixed price, not a vague range.</p>
           {prefilled && d.estimate && (

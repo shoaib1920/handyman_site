@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { business as b } from "@/config/business";
 import { PhoneIcon, WhatsAppIcon, QuoteIcon } from "./icons";
 
@@ -32,9 +33,9 @@ export function MobileBar() {
       <a href={wa} target="_blank" rel="noopener noreferrer" className={`${base} h-14 border-x-2 border-ink`}>
         <WhatsAppIcon className="h-5 w-5" /> WhatsApp
       </a>
-      <a href="#quote" className={`${base} attn h-14 bg-accent text-ink`}>
+      <Link href="/contact#quote" className={`${base} attn h-14 bg-accent text-ink`}>
         <QuoteIcon className="h-5 w-5" /> Quote
-      </a>
+      </Link>
     </nav>
   );
 }

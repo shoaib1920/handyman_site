@@ -39,7 +39,7 @@ export function ServiceArea() {
     <section id="area" ref={root} className="relative bg-paper px-4 py-16 md:px-8 md:py-24" aria-labelledby="area-title">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-2 md:items-center md:gap-14">
         <div>
-          <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">05 / Where we work</p>
+          <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">Where we work</p>
           <h2 id="area-title" className="rise text-[clamp(2.2rem,7vw,5rem)] font-black leading-[0.9]">
             Close to you. <span className="text-accent-deep">Probably.</span>
           </h2>

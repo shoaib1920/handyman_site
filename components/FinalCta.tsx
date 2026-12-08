@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { business as b } from "@/config/business";
 import { PhoneIcon, WhatsAppIcon, Screw } from "./icons";
 
@@ -16,7 +17,7 @@ export function FinalCta() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href={`tel:${b.phoneHref}`} className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[0_4px_0_var(--c-paper)] active:translate-y-[3px] active:shadow-none"><PhoneIcon className="h-5 w-5" /> Call now</a>
           <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-paper px-7 py-3.5 font-mono text-sm font-bold uppercase tracking-wider"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
-          <a href="#quote" className="inline-flex items-center gap-2 rounded-full border-2 border-paper px-7 py-3.5 font-mono text-sm font-bold uppercase tracking-wider">Free quote</a>
+          <Link href="/contact#quote" className="inline-flex items-center gap-2 rounded-full border-2 border-paper px-7 py-3.5 font-mono text-sm font-bold uppercase tracking-wider">Free quote</Link>
         </div>
       </div>
     </section>

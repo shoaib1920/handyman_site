@@ -3,6 +3,12 @@ import { Big_Shoulders, Hanken_Grotesk, JetBrains_Mono } from "next/font/google"
 import "./globals.css";
 import { business } from "@/config/business";
 import { JsonLd } from "@/components/JsonLd";
+import { Loader } from "@/components/Loader";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { MobileBar } from "@/components/MobileBar";
+import { CursorToolbox } from "@/components/CursorToolbox";
+import { NavFlag } from "@/components/NavFlag";
 
 const display = Big_Shoulders({ variable: "--font-display", subsets: ["latin"], weight: ["700", "800", "900"], display: "swap" });
 const body = Hanken_Grotesk({ variable: "--font-body", subsets: ["latin"], display: "swap" });
@@ -12,7 +18,7 @@ const title = `${business.name} | Handyman in ${business.city}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.siteUrl),
-  title,
+  title: { default: title, template: `%s | ${business.name}` },
   description: business.description,
   openGraph: { title, description: business.description, type: "website", siteName: business.name, locale: "en_GB" },
   twitter: { card: "summary_large_image", title, description: business.description },
@@ -41,7 +47,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </noscript>
       </head>
       <body className="antialiased">
-        {children}
+        <Loader />
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <MobileBar />
+        <CursorToolbox />
+        <NavFlag />
         <JsonLd />
       </body>
     </html>

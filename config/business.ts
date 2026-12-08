@@ -59,17 +59,17 @@ export const business = {
 
   // ── Services (the pegboard) ────────────────────────────────────────────────
   services: [
-    { id: "repairs", title: "General repairs", tool: "hammer" as ToolName, from: 45,
+    { id: "repairs", photo: "/photos/plaster.jpg", photoAlt: "Hands applying plaster to repair a wall", includes: ["Plaster & filler repairs", "Doors, hinges and handles", "Fence and gate fixes", "Sealing and caulking"], title: "General repairs", tool: "hammer" as ToolName, from: 45,
       description: "Doors that stick, cracked plaster, loose fittings, fence panels. The honest to-do list." },
-    { id: "painting", title: "Painting & decorating", tool: "brush" as ToolName, from: 120,
+    { id: "painting", photo: "/photos/living.jpg", photoAlt: "A freshly decorated living room", includes: ["Walls, ceilings and trim", "Full prep and masking", "Dust sheets and tidy-up", "Touch-ups and feature walls"], title: "Painting & decorating", tool: "brush" as ToolName, from: 120,
       description: "Rooms, trim and touch-ups with proper prep, clean edges and dust sheets down." },
-    { id: "assembly", title: "Assembly & mounting", tool: "drill" as ToolName, from: 35,
+    { id: "assembly", photo: "/photos/drill.jpg", photoAlt: "Hands using a cordless drill", includes: ["Flat-pack furniture", "TV and mirror mounting", "Curtain rails and blinds", "Wall-fixing on any surface"], title: "Assembly & mounting", tool: "drill" as ToolName, from: 35,
       description: "Flat-pack, TVs, mirrors, curtain rails and shelves. Level, secure, tidy." },
-    { id: "plumbing", title: "Plumbing fixes", tool: "wrench" as ToolName, from: 60,
+    { id: "plumbing", photo: "/photos/pipe-cabinet.jpg", photoAlt: "A tradesperson working on pipework under a sink", includes: ["Dripping taps and washers", "Running toilets", "Sink and trap fixes", "Silicone and re-sealing"], title: "Plumbing fixes", tool: "wrench" as ToolName, from: 60,
       description: "Dripping taps, running toilets, new washers and seals. Small leaks, stopped." },
-    { id: "electrics", title: "Light electrical swaps", tool: "bulb" as ToolName, from: 55,
+    { id: "electrics", photo: "/photos/toolbelt.jpg", photoAlt: "A tool belt with hand tools", includes: ["Light fitting swaps", "Switches and sockets (like-for-like)", "Smoke alarm batteries", "Referral for bigger electrical work"], title: "Light electrical swaps", tool: "bulb" as ToolName, from: 55,
       description: "Like-for-like fittings, switches and sockets. Bigger electrical work is referred on." },
-    { id: "carpentry", title: "Carpentry & shelving", tool: "saw" as ToolName, from: 80,
+    { id: "carpentry", photo: "/photos/tools-table.jpg", photoAlt: "Hand tools and a drill on a workbench", includes: ["Custom shelving", "Boxing-in pipework", "Skirting and architrave", "Small timber repairs"], title: "Carpentry & shelving", tool: "saw" as ToolName, from: 80,
       description: "Custom shelves, boxing-in, skirting and small timber repairs, cut to fit." },
   ],
 
@@ -151,9 +151,21 @@ export const business = {
 
   // ── Before / after (stylised SAMPLE art; swap for real photos) ─────────────
   beforeAfter: [
-    { id: "wall", title: "Tired wall → painted & shelved", caption: "Patched, painted, three shelves hung level." },
-    { id: "tap", title: "Leaking tap → sealed & tiled", caption: "New cartridge, re-sealed, cracked tile replaced." },
+    { id: "shelf", title: "Tired wall → painted & shelved", caption: "Patched, repainted, shelf hung level.", before: "/photos/shelf-before.jpg", after: "/photos/shelf.jpg", alt: "A living room wall with a shelf unit and framed picture" },
+    { id: "living", title: "Dingy lounge → bright & fresh", caption: "Walls prepped and painted, woodwork refreshed.", before: "/photos/living-before.jpg", after: "/photos/living.jpg", alt: "An open-plan living room with a leather sofa" },
+    { id: "kitchen", title: "Site mess → finished kitchen", caption: "Protective sheeting off, fittings reset and sealed.", before: "/photos/kitchen-before.jpg", after: "/photos/kitchen.jpg", alt: "A kitchen with white cabinets and a window" },
   ],
+  /** Real-look sample photos (Unsplash, free licence). "Before" images are digitally aged for the demo. Replace with the client's own work. */
+  photoCredit: "Sample photos via Unsplash. Before states are simulated for this demo.",
+  gallery: [
+    { src: "/photos/toolbelt.jpg", alt: "Tool belt with hand tools" },
+    { src: "/photos/pipe-cabinet.jpg", alt: "Plumber working under a sink" },
+    { src: "/photos/drill.jpg", alt: "Cordless drill in use" },
+    { src: "/photos/faucet-a.jpg", alt: "Fitting a kitchen tap" },
+    { src: "/photos/plaster.jpg", alt: "Plastering a wall" },
+    { src: "/photos/roofing.jpg", alt: "Fastening metal roofing" },
+  ],
+
 
   // ── FAQ (edit freely. Do NOT add licence/insurance claims unless true) ─────
   faqs: [

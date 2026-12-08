@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { business as b } from "@/config/business";
+import Link from "next/link";
 import { gsap, prefersReduced, useRise } from "@/lib/gsap";
+import { sendPrefill } from "@/lib/prefill";
 
 const r5 = (n: number) => Math.round(n / 5) * 5;
 
@@ -65,13 +67,12 @@ export function Estimator() {
     return () => { tw.kill(); };
   }, [range, maxHi]);
 
-  const send = () =>
-    window.dispatchEvent(new CustomEvent("nh:prefill", { detail: { job, size, urgency: urg, estimate: `${b.currency}${range.lo}–${b.currency}${range.hi}` } }));
+  const send = () => sendPrefill({ job, size, urgency: urg, estimate: `${b.currency}${range.lo}–${b.currency}${range.hi}` });
 
   return (
     <section id="pricing" ref={root} data-cursor="tape" className="relative overflow-hidden bg-kraft px-4 py-16 md:px-8 md:py-24 paper-grid" aria-labelledby="est-title">
       <div className="mx-auto max-w-6xl">
-        <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">04 / Instant estimate</p>
+        <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">Instant estimate</p>
         <h2 id="est-title" className="rise text-[clamp(2.2rem,7vw,5rem)] font-black leading-[0.9]">Measure your job <span className="text-accent-deep">in 10 seconds.</span></h2>
 
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-12">
@@ -95,9 +96,9 @@ export function Estimator() {
             <p className="mt-3 text-sm text-muted">
               Estimate only. Based on a {range.s.label.toLowerCase()} job ({range.s.hint}), {range.u.label.toLowerCase()}. Your real quote is fixed before we start.
             </p>
-            <a href="#quote" onClick={send} className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[0_4px_0_var(--c-ink)] transition active:translate-y-[3px] active:shadow-[0_1px_0_var(--c-ink)]">
+            <Link href="/contact#quote" onClick={send} className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[0_4px_0_var(--c-ink)] transition active:translate-y-[3px] active:shadow-[0_1px_0_var(--c-ink)]">
               Send this to the quote form
-            </a>
+            </Link>
           </div>
         </div>
       </div>
