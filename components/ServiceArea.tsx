@@ -41,7 +41,7 @@ export function ServiceArea() {
         <div>
           <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">Where we work</p>
           <h2 id="area-title" className="rise text-[clamp(2.2rem,7vw,5rem)] font-black leading-[0.9]">
-            Check your <span className="text-accent-deep">postcode.</span>
+            Do we cover <span className="text-accent-deep">your street?</span>
           </h2>
           <p className="rise mt-4 max-w-md text-lg">
             Based in {b.city}, covering {b.region}. Pick a pin, or type your postcode to see if you are on the map.
@@ -69,8 +69,8 @@ export function ServiceArea() {
           </ul>
         </div>
 
-        <div ref={map} className="rise relative mx-auto aspect-square w-full max-w-[560px] overflow-hidden rounded-2xl border-[3px] border-ink bg-paper-hi paper-grid shadow-[0_8px_0_var(--c-ink)]">
-          <svg viewBox="0 0 100 100" className="h-full w-full" role="img" aria-label={`Stylised map of ${b.region} showing areas we cover`}>
+        <div ref={map} className="rise relative mx-auto w-full max-w-[560px] overflow-hidden rounded-2xl border-[3px] border-ink bg-paper-hi paper-grid shadow-[0_8px_0_var(--c-ink)]">
+          <svg viewBox="0 0 100 100" className="aspect-square h-auto w-full" role="img" aria-label={`Stylised map of ${b.region} showing areas we cover`}>
             {/* land & water */}
             <path d="M-5 80 C 18 62, 30 92, 52 74 S 90 62, 105 38" fill="none" stroke="var(--c-primary)" strokeOpacity=".45" strokeWidth="6" strokeLinecap="round" />
             <rect x="8" y="10" width="20" height="14" rx="3" fill="var(--c-primary)" fillOpacity=".14" />
@@ -95,12 +95,12 @@ export function ServiceArea() {
                   <circle r="7" fill="transparent" stroke="none" strokeWidth="1" />
                   <circle className="map-pulse" r="3" fill="var(--c-accent)" />
                   <circle r={on ? 3.6 : 2.8} fill={on ? "var(--c-accent)" : "var(--c-paper)"} stroke="var(--c-ink)" strokeWidth="1" />
-                  <text y="-5" textAnchor="middle" fontSize="2.7" fontWeight="700" fill="var(--c-ink)" style={{ fontFamily: "var(--font-mono)", paintOrder: "stroke", stroke: "var(--paper-hi)", strokeWidth: 1.2 }}>{a.name}</text>
+                  <text y={a.y > 60 ? 9 : -5} textAnchor="middle" fontSize="2.7" fontWeight="700" fill="var(--c-ink)" style={{ fontFamily: "var(--font-mono)", paintOrder: "stroke", stroke: "var(--paper-hi)", strokeWidth: 1.2 }}>{a.name}</text>
                 </g>
               );
             })}
           </svg>
-          <div className="absolute bottom-3 left-3 right-3 rounded-lg border-2 border-ink bg-paper px-3 py-2" aria-live="polite">
+          <div className="m-3 mt-0 rounded-lg border-2 border-ink bg-paper px-3 py-2" aria-live="polite">
             <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted">{sel.name}</p>
             <p className="font-display text-3xl font-black leading-none md:text-4xl">
               About <span className="text-accent-deep">{sel.minutes} min</span> from our base

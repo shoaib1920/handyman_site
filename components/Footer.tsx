@@ -39,7 +39,7 @@ export function Footer() {
         <div>
           <h2 className="font-mono !text-xs font-bold tracking-[0.18em] text-accent">Areas covered</h2>
           <ul className="mt-3 space-y-1.5 text-sm">{b.areas.map((a) => <li key={a.name}>{a.name}</li>)}</ul>
-          <p className="mt-4 text-sm"><a className="underline-offset-4 hover:underline" href={`mailto:${b.email}`}>{b.email}</a></p>
+          <p className="mt-4 text-sm"><a className="break-all underline-offset-4 hover:underline" href={`mailto:${b.email}`}>{b.email}</a></p>
         </div>
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-1.5 border-t border-paper/15 pt-5 font-mono text-[11px] text-paper/70 md:flex-row md:justify-between">

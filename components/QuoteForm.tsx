@@ -139,7 +139,7 @@ export function QuoteForm() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-14">
         <div>
           <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">Free quote</p>
-          <h2 id="quote-title" className="rise text-[clamp(2.4rem,7vw,5rem)] font-black leading-[0.9]">Tell us what needs <span className="text-accent-deep">fixing.</span></h2>
+          <h2 id="quote-title" className="rise text-[clamp(2.4rem,7vw,5rem)] font-black leading-[0.9]">Three steps. <span className="text-accent-deep">One fixed price.</span></h2>
           <p className="rise mt-4 max-w-sm text-lg">Three quick steps. Photos help. We reply with a fixed price, not a vague range.</p>
           {prefilled && d.estimate && (
             <p className="mt-4 inline-block rounded-md border-2 border-ink bg-accent px-3 py-1.5 font-mono text-xs font-bold">From your estimate: {d.estimate}</p>

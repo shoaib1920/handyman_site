@@ -22,7 +22,7 @@ export function TiltCard({ children, className = "" }: { children: React.ReactNo
     el.style.setProperty("--ry", "0deg");
   };
   return (
-    <div className="[perspective:1000px]">
+    <div className="h-full [perspective:1000px]">
       <div ref={ref} onPointerMove={move} onPointerLeave={leave} className={`tilt-card relative ${className}`}>
         {children}
         <span aria-hidden="true" className="tilt-glow pointer-events-none absolute inset-0 rounded-[inherit]" />
