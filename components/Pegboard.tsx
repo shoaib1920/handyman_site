@@ -47,9 +47,9 @@ export function Pegboard() {
     <section id="services" ref={wrap} data-cursor="wrench" className="pin-wrap relative h-[260svh]" aria-labelledby="services-title">
       <ToolDefs />
       <div className="pin-stick pegboard-dark on-dark text-paper">
-        <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col px-4 pb-[4.5rem] pt-[4.4rem] md:px-8 md:pb-6 md:pt-24">
-          <header className="mb-1 shrink-0 md:mb-3">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent md:text-xs">01 / The toolbox</p>
+        <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col px-4 pb-[4.5rem] pt-[4.4rem] md:px-8 md:pb-10 md:pt-28">
+          <header className="mb-1 shrink-0 md:mb-8">
+            <p className="mb-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent md:text-xs">01 / The toolbox</p>
             <h2 id="services-title" className="text-[clamp(1.55rem,6.2vw,4rem)] font-black leading-[0.95]">
               Pick a tool. <span className="text-accent">We&apos;ll do the job.</span>
             </h2>
@@ -59,7 +59,7 @@ export function Pegboard() {
             </p>
           </header>
 
-          <ul ref={list} className="peg-grid grid min-h-0 flex-1 grid-cols-2 grid-rows-3 gap-x-2 md:grid-cols-3 md:grid-rows-2 md:gap-x-6">
+          <ul ref={list} className="peg-grid grid min-h-0 flex-1 grid-cols-2 grid-rows-3 gap-x-2 md:grid-cols-3 md:grid-rows-2 md:gap-x-6 md:gap-y-4">
             {b.services.map((s, i) => {
               const visible = i < shown;
               const isOpen = open === i;
@@ -67,7 +67,7 @@ export function Pegboard() {
                 <li key={s.id} className="relative min-h-0">
                   <div className={`tool-wrap absolute inset-0 ${visible ? "" : "invisible"}`} style={visible ? { animation: "dropIn 1s var(--ease-out) both" } : undefined}>
                     {/* swaying tool, hanging from the peg at its hole */}
-                    <div className="sway absolute left-1/2 top-1 aspect-[120/230] h-[80%] -translate-x-1/2" style={{ transformOrigin: "50% 7.8%" }}>
+                    <div className="sway absolute left-1/2 top-2 aspect-[120/230] h-[70%] md:h-[72%] -translate-x-1/2" style={{ transformOrigin: "50% 7.8%" }}>
                       <button
                         type="button"
                         data-cursor="wrench"
