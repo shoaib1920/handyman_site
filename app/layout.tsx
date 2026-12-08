@@ -8,6 +8,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
 import { CursorToolbox } from "@/components/CursorToolbox";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { Magnetic } from "@/components/Magnetic";
 import { NavFlag } from "@/components/NavFlag";
 
 const display = Big_Shoulders({ variable: "--font-display", subsets: ["latin"], weight: ["700", "800", "900"], display: "swap" });
@@ -54,6 +56,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MobileBar />
         <CursorToolbox />
         <NavFlag />
+        <ScrollProgress />
+        <Magnetic />
         <JsonLd />
       </body>
     </html>

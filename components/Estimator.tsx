@@ -96,7 +96,7 @@ export function Estimator() {
             <p className="mt-3 text-sm text-muted">
               Estimate only. Based on a {range.s.label.toLowerCase()} job ({range.s.hint}), {range.u.label.toLowerCase()}. Your real quote is fixed before we start.
             </p>
-            <Link href="/contact#quote" onClick={send} className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[0_4px_0_var(--c-ink)] transition active:translate-y-[3px] active:shadow-[0_1px_0_var(--c-ink)]">
+            <Link href="/contact#quote" data-magnetic onClick={send} className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[0_4px_0_var(--c-ink)] transition active:translate-y-[3px] active:shadow-[0_1px_0_var(--c-ink)]">
               Send this to the quote form
             </Link>
           </div>

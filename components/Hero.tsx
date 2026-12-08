@@ -97,7 +97,7 @@ export function Hero() {
               {b.tagline} Honest quotes, tidy work, and a straight answer fast.
             </p>
             <div style={{ "--i": 3 } as React.CSSProperties} className="hero-rise mt-3 flex flex-wrap items-center gap-2.5 md:mt-7 md:gap-3">
-              <Link href="/contact#quote" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[0_4px_0_var(--c-ink)] outline-2 outline-ink transition active:translate-y-[3px] active:shadow-[0_1px_0_var(--c-ink)] md:px-7 md:py-4">
+              <Link href="/contact#quote" data-magnetic className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[0_4px_0_var(--c-ink)] outline-2 outline-ink transition active:translate-y-[3px] active:shadow-[0_1px_0_var(--c-ink)] md:px-7 md:py-4">
                 Get a free quote
               </Link>
               <a href={`tel:${b.phoneHref}`} className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper px-4 py-2.5 font-mono text-sm font-bold md:px-6 md:py-3.5">

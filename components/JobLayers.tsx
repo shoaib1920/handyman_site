@@ -118,8 +118,8 @@ export function JobLayers() {
                   <P s={2} d_="M170 138 V148 M170 192 V202 M138 170 H148 M192 170 H202 M147 147 l7 7 M193 193 l-7 -7 M193 147 l-7 7 M147 193 l7 -7" stroke={A} />
                   <P s={2} d={0.15} d_="M470 138 V148 M470 192 V202 M438 170 H448 M492 170 H502 M447 147 l7 7 M493 193 l-7 -7 M493 147 l-7 7 M447 193 l7 -7" stroke={A} />
                   <P s={2} d={0.1} d_="M170 160 a10 10 0 1 0 0.01 0 M470 160 a10 10 0 1 0 0.01 0" sw={4} />
-                  <T s={2} x={170} y={232} size={17} fill={A} x_={3}>{"Ø6 × 40"}</T>
-                  <T s={2} x={470} y={232} size={17} fill={A} x_={3}>{"Ø6 × 40"}</T>
+                  <T s={2} x={150} y={234} size={17} fill={A} x_={3} anchor="end">{"Ø6 × 40"}</T>
+                  <T s={2} x={490} y={234} size={17} fill={A} x_={3} anchor="start">{"Ø6 × 40"}</T>
 
                   {/* Stage 4 · Fix */}
                   <P s={3} d_="M130 170 H510 V186 H130 Z" fill="color-mix(in srgb, var(--c-accent) 0%, transparent)" sw={3} />

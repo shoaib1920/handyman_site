@@ -63,7 +63,7 @@ export function Header() {
           <a href={`tel:${b.phoneHref}`} className="hidden items-center gap-2 px-3 py-2 font-mono text-xs font-bold xl:flex">
             <PhoneIcon className="h-4 w-4" /> {b.phone}
           </a>
-          <Link href="/contact#quote" className="rounded-full bg-accent px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-ink shadow-[0_3px_0_rgba(0,0,0,.45)] transition active:translate-y-[2px] active:shadow-none">
+          <Link href="/contact#quote" className="rounded-full data-magnetic bg-accent px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-ink shadow-[0_3px_0_rgba(0,0,0,.45)] transition active:translate-y-[2px] active:shadow-none">
             Free quote
           </Link>
           <button type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)} className="grid h-11 w-11 place-items-center rounded-full border border-paper/30 lg:hidden">

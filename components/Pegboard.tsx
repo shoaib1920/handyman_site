@@ -59,7 +59,7 @@ export function Pegboard() {
             </p>
           </header>
 
-          <ul ref={list} className="grid min-h-0 flex-1 grid-cols-2 grid-rows-3 gap-x-2 md:grid-cols-3 md:grid-rows-2 md:gap-x-6">
+          <ul ref={list} className="peg-grid grid min-h-0 flex-1 grid-cols-2 grid-rows-3 gap-x-2 md:grid-cols-3 md:grid-rows-2 md:gap-x-6">
             {b.services.map((s, i) => {
               const visible = i < shown;
               const isOpen = open === i;

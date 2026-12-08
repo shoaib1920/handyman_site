@@ -41,7 +41,7 @@ export function ServiceArea() {
         <div>
           <p className="rise font-mono text-[11px] font-bold uppercase tracking-[0.2em] md:text-xs">Where we work</p>
           <h2 id="area-title" className="rise text-[clamp(2.2rem,7vw,5rem)] font-black leading-[0.9]">
-            Close to you. <span className="text-accent-deep">Probably.</span>
+            Check your <span className="text-accent-deep">postcode.</span>
           </h2>
           <p className="rise mt-4 max-w-md text-lg">
             Based in {b.city}, covering {b.region}. Pick a pin, or type your postcode to see if you are on the map.
