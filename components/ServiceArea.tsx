@@ -24,7 +24,7 @@ export function ServiceArea() {
   const check = (ev: React.FormEvent) => {
     ev.preventDefault();
     const n = pc.toUpperCase().replace(/\s+/g, "");
-    if (n.length < 2) { setResult({ ok: false, text: "Enter your postcode or zip first." }); return; }
+    if (n.length < 3) { setResult({ ok: false, text: "Enter your ZIP code first." }); return; }
     const hit = b.areas.find((a) => a.prefixes.some((p) => n.startsWith(p)));
     if (hit) {
       setSel(hit);
@@ -44,13 +44,13 @@ export function ServiceArea() {
             Do we cover <span className="text-accent-deep">your street?</span>
           </h2>
           <p className="rise mt-4 max-w-md text-lg">
-            Based in {b.city}, covering {b.region}. Pick a pin, or type your postcode to see if you are on the map.
+            Based in {b.city}, covering {b.region}. Pick a pin, or type your ZIP code to see if you are on the map.
           </p>
 
           <form onSubmit={check} className="rise mt-6 max-w-md" noValidate>
-            <label htmlFor="pc" className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em]">Check your postcode</label>
+            <label htmlFor="pc" className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em]">Check your ZIP code</label>
             <div className="flex gap-2">
-              <input id="pc" value={pc} onChange={(e) => setPc(e.target.value)} placeholder="e.g. BF2 4AB" autoComplete="postal-code" className="min-w-0 flex-1 rounded-lg border-2 border-ink bg-paper-hi px-4 py-3 font-mono text-base uppercase" />
+              <input id="pc" value={pc} onChange={(e) => setPc(e.target.value)} placeholder="e.g. 12345" autoComplete="postal-code" className="min-w-0 flex-1 rounded-lg border-2 border-ink bg-paper-hi px-4 py-3 font-mono text-base uppercase" />
               <button className="rounded-lg bg-ink px-5 font-mono text-sm font-bold uppercase tracking-wider text-paper">Check</button>
             </div>
             <p aria-live="polite" className={`mt-3 min-h-14 rounded-lg border-2 px-4 py-3 text-sm font-semibold ${result ? (result.ok ? "border-ink bg-accent text-ink" : "border-ink bg-paper-hi") : "border-transparent"}`}>

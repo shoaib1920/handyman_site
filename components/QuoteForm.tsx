@@ -5,6 +5,13 @@ import { useRise } from "@/lib/gsap";
 import { takePrefill } from "@/lib/prefill";
 
 type Data = { job: string; description: string; size: string; urgency: string; name: string; phone: string; postcode: string; email: string; estimate: string };
+/** Formats digits as (555) 555-0142 while typing. */
+const fmtPhone = (v: string) => {
+  const n = v.replace(/\D/g, "").replace(/^1(?=\d{10})/, "").slice(0, 10);
+  if (n.length < 4) return n;
+  if (n.length < 7) return `(${n.slice(0, 3)}) ${n.slice(3)}`;
+  return `(${n.slice(0, 3)}) ${n.slice(3, 6)}-${n.slice(6)}`;
+};
 const EMPTY: Data = { job: "", description: "", size: "", urgency: "", name: "", phone: "", postcode: "", email: "", estimate: "" };
 const STEPS = ["The job", "The details", "Your contact"];
 
@@ -88,7 +95,7 @@ export function QuoteForm() {
     if (s === 0 && !d.job) e.job = "Choose the closest job type.";
     if (s === 2) {
       if (d.name.trim().length < 2) e.name = "Please enter your name.";
-      if (d.phone.replace(/\D/g, "").length < 7) e.phone = "Enter a number we can reach you on.";
+      if (d.phone.replace(/\D/g, "").length < 10) e.phone = "Enter a 10-digit number we can reach you on.";
       if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) e.email = "That email looks wrong.";
     }
     setErrors(e);
@@ -126,7 +133,7 @@ export function QuoteForm() {
       setRef(json.ref);
       setStatus("done");
     } catch {
-      setErrors({ form: "Could not send. Please call or WhatsApp us instead." });
+      setErrors({ form: "Could not send. Please call or text us instead." });
       setStatus("idle");
     }
   };
@@ -182,7 +189,7 @@ export function QuoteForm() {
                   </fieldset>
                   <div>
                     <label htmlFor="q-desc" className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em]">Anything we should know? <span className="font-medium normal-case">(optional)</span></label>
-                    <textarea id="q-desc" rows={4} value={d.description} onChange={(e) => set("description", e.target.value)} className={inputCls} placeholder="e.g. Kitchen tap drips overnight, two shelves to hang in the lounge" />
+                    <textarea id="q-desc" rows={4} value={d.description} onChange={(e) => set("description", e.target.value)} className={inputCls} placeholder="e.g. Kitchen faucet drips overnight, two shelves to hang in the living room" />
                   </div>
                 </div>
               )}
@@ -225,13 +232,13 @@ export function QuoteForm() {
                       <Err id="e-name" msg={errors.name} />
                     </div>
                     <div>
-                      <label htmlFor="q-phone" className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em]">Phone / WhatsApp</label>
-                      <input id="q-phone" type="tel" autoComplete="tel" value={d.phone} onChange={(e) => set("phone", e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "e-phone" : undefined} className={inputCls} />
+                      <label htmlFor="q-phone" className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em]">Mobile phone</label>
+                      <input id="q-phone" type="tel" autoComplete="tel" value={d.phone} inputMode="tel" placeholder="(555) 555-0142" maxLength={17} onChange={(e) => set("phone", fmtPhone(e.target.value))} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "e-phone" : undefined} className={inputCls} />
                       <Err id="e-phone" msg={errors.phone} />
                     </div>
                     <div>
-                      <label htmlFor="q-pc" className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em]">Postcode</label>
-                      <input id="q-pc" autoComplete="postal-code" value={d.postcode} onChange={(e) => set("postcode", e.target.value)} className={`${inputCls} uppercase`} />
+                      <label htmlFor="q-pc" className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em]">ZIP code</label>
+                      <input id="q-pc" autoComplete="postal-code" inputMode="numeric" placeholder="12345" maxLength={5} value={d.postcode} onChange={(e) => set("postcode", e.target.value.replace(/\D/g, "").slice(0, 5))} className={inputCls} />
                     </div>
                     <div>
                       <label htmlFor="q-email" className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em]">Email <span className="font-medium normal-case">(optional)</span></label>

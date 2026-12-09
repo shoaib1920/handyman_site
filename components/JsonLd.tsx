@@ -30,7 +30,7 @@ export function JsonLd() {
         description: s.description,
         provider: { "@id": `${b.siteUrl}/#business` },
         areaServed: b.city,
-        offers: { "@type": "Offer", priceSpecification: { "@type": "PriceSpecification", minPrice: s.from, priceCurrency: "GBP" } },
+        offers: { "@type": "Offer", priceSpecification: { "@type": "PriceSpecification", minPrice: s.from, priceCurrency: "USD" } },
       })),
       {
         "@type": "FAQPage",

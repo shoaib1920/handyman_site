@@ -77,10 +77,10 @@ export const PhoneIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export const WhatsAppIcon = ({ className }: { className?: string }) => (
+export const TextIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5L3 21Z" />
-    <path d="M9 9.5c.3 2.5 2.6 4.8 5.5 5.5l1.3-1.3-2-1-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-1-2Z" fill="currentColor" stroke="none" />
+    <path d="M4 5h16v11H9l-5 4Z" />
+    <path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" strokeWidth="3" />
   </svg>
 );
 

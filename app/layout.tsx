@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(business.siteUrl),
   title: { default: title, template: `%s | ${business.name}` },
   description: business.description,
-  openGraph: { title, description: business.description, type: "website", siteName: business.name, locale: "en_GB" },
+  openGraph: { title, description: business.description, type: "website", siteName: business.name, locale: "en_US" },
   twitter: { card: "summary_large_image", title, description: business.description },
   alternates: { canonical: "/" },
 };
@@ -41,7 +41,7 @@ const seenScript = `try{if(localStorage.getItem('nh-seen'))document.documentElem
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} style={themeVars} suppressHydrationWarning>
+    <html lang="en-US" className={`${display.variable} ${body.variable} ${mono.variable}`} style={themeVars} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: seenScript }} />
         <noscript>
@@ -49,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </noscript>
       </head>
       <body className="antialiased">
+        <a href="#main" className="sr-only z-[100] rounded bg-accent px-4 py-2 font-mono text-sm font-bold text-ink focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Skip to content</a>
         <Loader />
         <Header />
         <main id="main">{children}</main>

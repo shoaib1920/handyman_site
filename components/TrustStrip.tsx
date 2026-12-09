@@ -20,7 +20,7 @@ export function TrustStrip() {
             v: end,
             duration: 1.6,
             ease: "power2.out",
-            onUpdate: () => (n.textContent = o.v.toLocaleString("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec })),
+            onUpdate: () => (n.textContent = o.v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec })),
           });
         });
       },
@@ -36,7 +36,7 @@ export function TrustStrip() {
           <div key={s.label} className="border-l-2 border-accent pl-4">
             <p className="font-display text-5xl font-black leading-none md:text-7xl">
               <span data-count={s.value} data-dec={s.decimals}>
-                {s.value.toLocaleString("en-GB", { minimumFractionDigits: s.decimals, maximumFractionDigits: s.decimals })}
+                {s.value.toLocaleString("en-US", { minimumFractionDigits: s.decimals, maximumFractionDigits: s.decimals })}
               </span>
               <span className="text-accent">{s.suffix}</span>
             </p>

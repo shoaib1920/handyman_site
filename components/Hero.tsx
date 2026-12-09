@@ -7,7 +7,7 @@ import { PhoneIcon } from "./icons";
 import "./hero.css";
 
 const PROBLEMS = [
-  { id: "drip", label: "Dripping tap", at: [398, 296] },
+  { id: "drip", label: "Dripping faucet", at: [398, 296] },
   { id: "crack", label: "Cracked tile", at: [458, 232] },
   { id: "shelf", label: "Loose shelf", at: [198, 268] },
   { id: "bulb", label: "Flickering light", at: [346, 238] },

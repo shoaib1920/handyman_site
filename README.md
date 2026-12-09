@@ -1,7 +1,7 @@
 # "Alive" handyman site (outreach template)
 
 Next.js (App Router) + TypeScript + Tailwind v4 + GSAP/ScrollTrigger. No 3D libraries: CSS transforms and inline SVG only.
-Default placeholder business: **Northside Handyman Co.** in the fictional city of Brackenford.
+Default placeholder business: **Northside Handyman Co.** in the placeholder town of Larkspur Ridge, Cedar County (US conventions: dollars, (555) numbers, ZIP codes, "Text us" instead of WhatsApp). Swap the name, city and phone for each prospect.
 
 ```bash
 npm install
@@ -15,10 +15,10 @@ Everything business-specific lives in **`config/business.ts`**. Colours flow int
 (`--c-primary / --c-accent / --c-ink / --c-paper`), so the whole site re-themes from that one file.
 
 1. **Identity (2 min):** `name`, `logoText`, `logoSub`, `tagline`, `heroLines` (the middle line is highlighted), `description`, `city`, `region`, `currency`, `siteUrl`.
-2. **Contact (1 min):** `phone` (display), `phoneHref` (`+44…`), `whatsapp` (digits, no `+`), `email`.
+2. **Contact (1 min):** `phone` (display), `phoneHref` (`+1…`), `smsHref` (for the "Text us" links), `email`.
 3. **Colours (1 min):** `colors.primary / accent / ink / paper`. Keep `accent` bright and `ink` dark so button text stays readable (the site uses ink-on-accent).
 4. **Services & prices (2 min):** `services` (title, description, `from` price, `tool`: hammer / brush / drill / wrench / bulb / saw) and `estimator` ranges (job base low/high × size × urgency).
-5. **Area (1 min):** `areas` (name, postcode `prefixes`, minutes away, map `x`/`y` 0–100) and `areaHomeBase`.
+5. **Area (1 min):** `areas` (name, ZIP `prefixes` (first 3 digits), minutes away, map `x`/`y` 0–100) and `areaHomeBase`.
 6. **Hours, FAQs (1 min):** `hours`, `openingHoursSpec`, `faqs`.
 7. **Social proof (1 min):** replace `stats`, `reviews`, `recentJobs`, `beforeAfter` with real, permissioned content when you have it. Until then leave **`DEMO_MODE = true`**: all sample reviews, stats, jobs and photos are visibly labelled "Sample".
 8. **Deploy:** push to Vercel. Set `siteUrl` to the real domain first (sitemap, OG image and JSON-LD use it).
@@ -29,7 +29,10 @@ Everything business-specific lives in **`config/business.ts`**. Colours flow int
 - Replace the `[Replace with…]` placeholder FAQ answer.
 
 ## Quote delivery (TODO)
-`app/api/quote/route.ts` validates and **logs** requests only. Wire up email (Resend/Postmark) or WhatsApp Business API where the `TODO` comment is. Photo uploads currently send filenames only.
+`app/api/quote/route.ts` validates and **logs** requests only. Wire up email (Resend/Postmark) or an SMS API such as Twilio where the `TODO` comment is. Photo uploads currently send filenames only.
+
+## Extras
+`app/not-found.tsx` (branded 404), `app/icon.tsx` + `apple-icon.tsx` (generated from brand colours), `app/privacy` (placeholder policy), skip-to-content link, scroll progress bar, magnetic buttons.
 
 ## Pages
 `/` (home), `/services`, `/work` (before/after + gallery), `/pricing` (estimator + FAQ), `/areas`, `/contact` (quote form). Shared layout, route wipe via `app/template.tsx`. The quote form can be prefilled from the pegboard / estimator via `lib/prefill.ts`.
@@ -58,11 +61,11 @@ Everything business-specific lives in **`config/business.ts`**. Colours flow int
 
 ## Per-prospect checklist
 - [ ] Name, logo text, tagline, hero lines
-- [ ] Phone, WhatsApp, email
+- [ ] Phone, text number, email
 - [ ] Colours checked on the hero (contrast of ink on accent)
 - [ ] Services, prices, estimator ranges
-- [ ] Areas, postcode prefixes, map positions
+- [ ] Areas, ZIP prefixes, map positions
 - [ ] Hours and FAQs (no unverified licence/insurance claims)
 - [ ] Real reviews/stats/photos, or keep `DEMO_MODE = true`
 - [ ] `siteUrl` set to the real domain
-- [ ] Quote API wired to email/WhatsApp
+- [ ] Quote API wired to email/SMS

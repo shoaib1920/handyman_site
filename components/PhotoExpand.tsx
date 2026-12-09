@@ -42,7 +42,7 @@ export function PhotoExpand() {
             Real hands. <span className="text-accent">Real fixes.</span>
           </h2>
           <p data-l className="mt-4 max-w-md text-base text-paper/85 md:text-lg motion-reduce:!opacity-100 motion-reduce:!transform-none">
-            No call centres, no cowboy quotes. One local {b.city} handyman, a van full of tools, and your list.
+            No call centers, no cowboy quotes. One local {b.city} handyman, a van full of tools, and your list.
           </p>
           {DEMO_MODE && <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-paper/60">Sample photo</p>}
         </div>

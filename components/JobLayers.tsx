@@ -99,9 +99,9 @@ export function JobLayers() {
                   <P s={0} d_="M70 330 V40 H570 V330" />
                   <P s={0} d_="M30 330 H610" sw={3} />
                   <P s={0} d={0.1} d_="M44 330 V170 M36 330 H52 M36 170 H52" stroke={A} />
-                  <T s={0} x={26} y={250} rot={-90} fill={A}>1400 mm</T>
+                  <T s={0} x={26} y={250} rot={-90} fill={A}>54 in</T>
                   <P s={0} d={0.2} d_="M170 100 H470 M170 90 V110 M470 90 V110" stroke={A} />
-                  <T s={0} x={320} y={86} fill={A}>900 mm</T>
+                  <T s={0} x={320} y={86} fill={A}>36 in</T>
                   <path className="bpf" data-s={0} data-d={0.3} d="M170 110 V170 M470 110 V170" strokeDasharray="4 6" strokeWidth="1.5" opacity=".7" />
 
                   {/* Stage 2 · Mark */}
@@ -118,8 +118,8 @@ export function JobLayers() {
                   <P s={2} d_="M170 138 V148 M170 192 V202 M138 170 H148 M192 170 H202 M147 147 l7 7 M193 193 l-7 -7 M193 147 l-7 7 M147 193 l7 -7" stroke={A} />
                   <P s={2} d={0.15} d_="M470 138 V148 M470 192 V202 M438 170 H448 M492 170 H502 M447 147 l7 7 M493 193 l-7 -7 M493 147 l-7 7 M447 193 l7 -7" stroke={A} />
                   <P s={2} d={0.1} d_="M170 160 a10 10 0 1 0 0.01 0 M470 160 a10 10 0 1 0 0.01 0" sw={4} />
-                  <T s={2} x={150} y={234} size={17} fill={A} x_={3} anchor="end">{"Ø6 × 40"}</T>
-                  <T s={2} x={490} y={234} size={17} fill={A} x_={3} anchor="start">{"Ø6 × 40"}</T>
+                  <T s={2} x={150} y={234} size={17} fill={A} x_={3} anchor="end">{"Ø¼ in"}</T>
+                  <T s={2} x={490} y={234} size={17} fill={A} x_={3} anchor="start">{"Ø¼ in"}</T>
 
                   {/* Stage 4 · Fix */}
                   <P s={3} d_="M130 170 H510 V186 H130 Z" fill="color-mix(in srgb, var(--c-accent) 0%, transparent)" sw={3} />

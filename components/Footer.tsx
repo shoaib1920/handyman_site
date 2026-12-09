@@ -43,7 +43,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-1.5 border-t border-paper/15 pt-5 font-mono text-[11px] text-paper/70 md:flex-row md:justify-between">
-        <p>&copy; {new Date().getFullYear()} {b.name}</p>
+        <p>&copy; {new Date().getFullYear()} {b.name} &middot; <Link className="underline-offset-4 hover:underline" href="/privacy">Privacy</Link></p>
         {DEMO_MODE && <p>Demo preview. {b.photoCredit} Reviews, jobs and figures are samples.</p>}
       </div>
     </footer>

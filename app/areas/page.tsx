@@ -4,12 +4,12 @@ import { PageHero } from "@/components/PageHero";
 import { ServiceArea } from "@/components/ServiceArea";
 import { FinalCta } from "@/components/FinalCta";
 
-export const metadata: Metadata = { title: "Areas we cover", description: `${b.name} covers ${b.areas.map((a) => a.name).join(", ")}. Check your postcode.` };
+export const metadata: Metadata = { title: "Areas we cover", description: `${b.name} covers ${b.areas.map((a) => a.name).join(", ")}. Check your ZIP code.` };
 
 export default function Areas() {
   return (
     <>
-      <PageHero eyebrow="Areas" title={<>Close to you. <span className="text-accent">Probably.</span></>} intro={`Based in ${b.city} and covering ${b.region}. Check your postcode to see if you are on the map.`} image="/photos/living.jpg" />
+      <PageHero eyebrow="Areas" title={<>Close to you. <span className="text-accent">Probably.</span></>} intro={`Based in ${b.city} and covering ${b.region}. Check your ZIP code to see if you are on the map.`} image="/photos/living.jpg" />
       <ServiceArea />
       <section className="on-dark bg-ink px-4 py-14 text-paper md:px-8" aria-labelledby="hrs">
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">

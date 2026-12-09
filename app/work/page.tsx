@@ -23,7 +23,7 @@ export default function Work() {
         <div className="mx-auto max-w-6xl">
           <h2 id="gal" className="text-[clamp(2.2rem,7vw,5rem)] font-black leading-[0.9]">On the <span className="text-accent-deep">tools</span></h2>
           <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
-            {b.gallery.map((g, i) => (
+            {b.gallery.map((g) => (
               <li key={g.src} className={`group relative overflow-hidden rounded-xl aspect-[4/3]`}>
                 <Image src={g.src} alt={g.alt} fill sizes="(min-width:1024px) 380px, (min-width:768px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 {DEMO_MODE && <span className="absolute bottom-2 left-2 rounded bg-ink/80 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-paper">Sample photo</span>}

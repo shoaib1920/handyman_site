@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   const errors: Record<string, string> = {};
   if (!data.job) errors.job = "Choose a job type.";
   if (data.name.length < 2) errors.name = "Please enter your name.";
-  if (data.phone.replace(/\D/g, "").length < 7) errors.phone = "Enter a phone number we can reach.";
+  if (data.phone.replace(/\D/g, "").length < 10) errors.phone = "Enter a 10-digit phone number we can reach.";
   if (data.email && !/^\S+@\S+\.\S+$/.test(data.email)) errors.email = "That email looks wrong.";
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
